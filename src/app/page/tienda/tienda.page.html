@@ -1,0 +1,51 @@
+<header class="hero">
+  <h1>Inteligencia Artificial</h1>
+  <p>ChatGPT & Gemini</p>
+  <a href="registro.html">Registrarse</a>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="inicio.html">Inicio</a></li>
+    <li><a href="sobre.html">Sobre la IA</a></li>
+    <li><a href="CHAT.html">Chat con IA local</a></li>
+    <li><a href="juego.html">Juego de IA</a></li>
+    <li><a href="imagenes.html">Imágenes</a></li>
+  </ul>
+</nav>
+
+<section class="cards">
+
+  <div class="card" *ngFor="let card of cards">
+    <div class="card-inner">
+
+      <div class="card-front">
+        <img [src]="card.img" alt="icono">
+      </div>
+
+      <div class="card-back">
+        <h2 *ngIf="card.title">{{ card.title }}</h2>
+        <p *ngIf="card.text">{{ card.text }}</p>
+
+        <a
+          *ngIf="card.link"
+          [href]="card.link"
+          class="btn-main">
+          {{ card.button }}
+        </a>
+
+        <iframe
+          *ngIf="card.video"
+          width="200"
+          height="110"
+          [src]="card.video"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>

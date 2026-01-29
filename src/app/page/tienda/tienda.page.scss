@@ -1,0 +1,104 @@
+/* IMPORTANTE: permite que la página BAJE */
+:host {
+  display: block;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.hero {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
+}
+
+.hero a {
+  color: #00bcd4;
+  text-decoration: none;
+}
+
+/* MENU */
+.menu {
+  background: #0b3c49;
+}
+
+.menu ul {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  padding: 10px;
+  margin: 0;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: #00bcd4;
+}
+
+/* FONDO GENERAL */
+.cards {
+  background: #0b0f14;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* CARD FLIP */
+.card {
+  perspective: 1000px;
+}
+
+.card-inner {
+  background: #0c4a5a;
+  height: 220px;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  position: relative;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.card-front img {
+  width: 90px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* BOTÓN */
+.btn-main {
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #00bcd4;
+  color: black;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
